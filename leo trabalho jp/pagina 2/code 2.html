@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Como funciona o Node.js | NodeArch</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#010f1f",
+                      "surface-container-highest": "#273647",
+                      "on-tertiary-fixed": "#111c2d",
+                      "on-background": "#d4e4fa",
+                      "on-secondary": "#283044",
+                      "on-primary-fixed": "#23005c",
+                      "tertiary": "#bcc7de",
+                      "inverse-surface": "#d4e4fa",
+                      "error": "#ffb4ab",
+                      "background": "#051424",
+                      "inverse-primary": "#6d3bd7",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed": "#131b2e",
+                      "primary": "#d0bcff",
+                      "on-primary": "#3c0091",
+                      "primary-container": "#a078ff",
+                      "primary-fixed": "#e9ddff",
+                      "tertiary-container": "#8691a7",
+                      "on-tertiary-container": "#1f2a3c",
+                      "on-secondary-container": "#adb4ce",
+                      "on-primary-fixed-variant": "#5516be",
+                      "secondary-container": "#3f465c",
+                      "outline-variant": "#494454",
+                      "primary-fixed-dim": "#d0bcff",
+                      "surface-container-low": "#0d1c2d",
+                      "secondary": "#bec6e0",
+                      "surface-variant": "#273647",
+                      "on-tertiary": "#263143",
+                      "surface-tint": "#d0bcff",
+                      "on-surface": "#d4e4fa",
+                      "inverse-on-surface": "#233143",
+                      "surface-dim": "#051424",
+                      "outline": "#958ea0",
+                      "tertiary-fixed-dim": "#bcc7de",
+                      "surface-container": "#122131",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#3c475a",
+                      "on-surface-variant": "#cbc3d7",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-primary-container": "#340080",
+                      "tertiary-fixed": "#d8e3fb",
+                      "on-error": "#690005",
+                      "surface-container-high": "#1c2b3c",
+                      "surface": "#051424",
+                      "surface-bright": "#2c3a4c",
+                      "secondary-fixed": "#dae2fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "margin": "32px",
+                      "base": "4px",
+                      "max-width": "1440px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "40px",
+                      "gutter": "24px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["JetBrains Mono"],
+                      "label-sm": ["JetBrains Mono"],
+                      "body-lg": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "body-md": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "headline-md": ["Geist"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(18, 33, 49, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(149, 142, 160, 0.2);
+        }
+        .code-highlight {
+            background: rgba(208, 188, 255, 0.15);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 20px rgba(208, 188, 255, 0.15);
+        }
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface-dim border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin py-md max-w-[1440px] mx-auto">
+<a class="text-headline-md font-bold text-primary tracking-tight" href="#">NodeArch</a>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="#">Learn</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">Node.js</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="#">Architecture</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="#">Roadmap</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-sm">
+<button class="text-on-surface font-semibold hover:text-primary transition-colors px-4 py-2">Sign In</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl font-semibold hover:opacity-90 transition-opacity">Get Started</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-[800px] mx-auto w-full px-md md:px-margin py-12 flex flex-col gap-12">
+<!-- Header Section -->
+<header class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="inline-block bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded font-label-sm text-label-sm">MÓDULO 1</span>
+<span class="inline-block bg-primary-container/20 text-primary px-2 py-1 rounded font-label-sm text-label-sm border border-primary/30">FUNDAMENTOS</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Como funciona o <span class="text-primary">Node.js</span></h1>
+<p class="text-body-lg text-on-surface-variant">Desmistificando a mecânica interna: do Event Loop ao motor V8. Entenda por que o Node.js não é uma linguagem, mas um ecossistema de alta performance.</p>
+</header>
+<!-- Bento Grid Layout for Concepts -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1: Runtime vs Language -->
+<section class="glass-panel rounded-xl p-6 glow-effect transition-all flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h2 class="text-headline-md">Runtime != Linguagem</h2>
+</div>
+<p class="text-on-surface-variant text-body-md">
+                    O JavaScript é a linguagem, o Node.js é o ambiente onde ela roda (<span class="font-label-sm text-label-sm bg-surface-container px-1 py-0.5 rounded text-primary">Runtime</span>). Antes do Node, o JS vivia preso no navegador.
+                </p>
+<div class="mt-auto bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+<code class="font-label-sm text-label-sm text-primary-fixed-dim block">
+                        // O Node provê APIs do SO<br/>
+                        const fs = require('<span class="text-primary">fs</span>');<br/>
+                        fs.readFile('<span class="text-primary">arquivo.txt</span>');
+                    </code>
+</div>
+</section>
+<!-- Card 2: V8 Engine -->
+<section class="glass-panel rounded-xl p-6 glow-effect transition-all flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<h2 class="text-headline-md">Motor V8 (Google)</h2>
+</div>
+<p class="text-on-surface-variant text-body-md">
+                    O coração da performance. O Node utiliza o motor V8 open-source criado pelo Google para compilar JavaScript diretamente em <span class="font-label-sm text-label-sm text-primary">código de máquina</span> extremamente rápido.
+                </p>
+<div class="mt-auto flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">javascript</span>
+<span class="font-label-sm text-label-sm">JS Code</span>
+</div>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+<div class="flex items-center gap-2 border border-primary/50 bg-primary/10 px-3 py-1 rounded">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm text-primary">Machine Code</span>
+</div>
+</div>
+</section>
+</div>
+<!-- The Event Loop Deep Dive -->
+<section class="glass-panel rounded-xl p-8 flex flex-col gap-6 border-l-4 border-l-primary">
+<header class="flex items-center gap-4">
+<div class="bg-primary-container p-3 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">loop</span>
+</div>
+<div>
+<h2 class="text-headline-md text-on-surface">O Event Loop</h2>
+<p class="text-label-sm text-primary tracking-widest uppercase mt-1">Non-blocking I/O Architecture</p>
+</div>
+</header>
+<div class="prose prose-invert max-w-none">
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                    Imagine um restaurante. Em um modelo tradicional (<span class="font-label-sm text-label-sm text-error">blocking</span>), o garçom anota seu pedido e fica parado na cozinha esperando o prato ficar pronto antes de atender a próxima mesa.
+                </p>
+<p class="text-body-lg text-on-surface-variant leading-relaxed mt-4">
+                    O Node.js funciona como um garçom super eficiente (<span class="font-label-sm text-label-sm text-primary">non-blocking</span>). Ele anota seu pedido e imediatamente vai atender outra mesa. Quando o prato está pronto, a cozinha o chama (via <span class="font-label-sm text-label-sm text-primary">Callback</span>) e ele serve.
+                </p>
+</div>
+<!-- Visual Metaphor Diagram -->
+<div class="bg-surface-container-lowest rounded-lg p-6 border border-outline-variant/30 mt-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<!-- Client/Request -->
+<div class="flex flex-col items-center gap-2 text-center w-full md:w-1/3">
+<div class="w-16 h-16 rounded-full border-2 border-outline flex items-center justify-center bg-surface-container">
+<span class="material-symbols-outlined text-outline text-3xl">person</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mesa 1 (Requisição)</span>
+</div>
+<!-- Event Loop -->
+<div class="flex flex-col items-center gap-4 w-full md:w-1/3">
+<div class="animate-spin-slow w-24 h-24 rounded-full border-4 border-dashed border-primary flex items-center justify-center bg-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Event Loop (Garçom)</span>
+</div>
+<!-- Worker Threads -->
+<div class="flex flex-col items-center gap-2 text-center w-full md:w-1/3">
+<div class="w-16 h-16 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">local_fire_department</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thread Pool (Cozinha)</span>
+</div>
+</div>
+<!-- Animated flow indicators -->
+<div class="hidden md:block absolute top-1/2 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-transparent via-primary/40 to-transparent -translate-y-1/2"></div>
+</div>
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/40">
+<code class="font-label-sm text-label-sm block text-on-surface-variant">
+<span class="text-outline">// Exemplo de Non-blocking I/O</span><br/>
+                    console.log(<span class="text-primary">'1. Pedido anotado'</span>);<br/>
+<br/>
+                    setTimeout(() =&gt; {<br/>
+                      <span class="code-highlight px-1 text-primary">console.log(<span class="text-primary">'3. Prato servido (Callback)'</span>);</span><br/>
+                    }, 2000);<br/>
+<br/>
+                    console.log(<span class="text-primary">'2. Atendendo próxima mesa...'</span>);
+                </code>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin py-xl max-w-[1440px] mx-auto gap-md">
+<div class="flex flex-col gap-2">
+<div class="font-label-md text-label-md text-primary">NodeArch</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">© 2024 NodeArch Infrastructure. All rights reserved.</div>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Changelog</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Status</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+</body></html>

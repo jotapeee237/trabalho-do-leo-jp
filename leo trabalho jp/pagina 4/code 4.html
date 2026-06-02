@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trilha do Desenvolvedor Node.js - NodeArch</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#010f1f",
+                        "surface-container-highest": "#273647",
+                        "on-tertiary-fixed": "#111c2d",
+                        "on-background": "#d4e4fa",
+                        "on-secondary": "#283044",
+                        "on-primary-fixed": "#23005c",
+                        "tertiary": "#bcc7de",
+                        "inverse-surface": "#d4e4fa",
+                        "error": "#ffb4ab",
+                        "background": "#051424",
+                        "inverse-primary": "#6d3bd7",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary": "#d0bcff",
+                        "on-primary": "#3c0091",
+                        "primary-container": "#a078ff",
+                        "primary-fixed": "#e9ddff",
+                        "tertiary-container": "#8691a7",
+                        "on-tertiary-container": "#1f2a3c",
+                        "on-secondary-container": "#adb4ce",
+                        "on-primary-fixed-variant": "#5516be",
+                        "secondary-container": "#3f465c",
+                        "outline-variant": "#494454",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-container-low": "#0d1c2d",
+                        "secondary": "#bec6e0",
+                        "surface-variant": "#273647",
+                        "on-tertiary": "#263143",
+                        "surface-tint": "#d0bcff",
+                        "on-surface": "#d4e4fa",
+                        "inverse-on-surface": "#233143",
+                        "surface-dim": "#051424",
+                        "outline": "#958ea0",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "surface-container": "#122131",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#340080",
+                        "tertiary-fixed": "#d8e3fb",
+                        "on-error": "#690005",
+                        "surface-container-high": "#1c2b3c",
+                        "surface": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "secondary-fixed": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "32px",
+                        "base": "4px",
+                        "max-width": "1440px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "40px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #010f1f; }
+        ::-webkit-scrollbar-thumb { background: #122131; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #494454; }
+        
+        .glass-panel {
+            background: rgba(18, 33, 49, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(149, 142, 160, 0.1);
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: linear-gradient(to bottom, #d0bcff 0%, rgba(208, 188, 255, 0.1) 100%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased pt-16">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface-dim border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop py-md max-w-[1440px] mx-auto">
+<!-- Brand -->
+<a class="font-headline-md text-headline-md font-bold text-primary tracking-tight" href="#">
+                NodeArch
+            </a>
+<!-- Links (Desktop) -->
+<div class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#">Learn</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#">Node.js</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#">Architecture</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="#">Roadmap</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-primary font-body-md hover:text-primary-fixed-dim transition-colors active:scale-95 duration-200">
+                    Sign In
+                </button>
+<button class="bg-primary text-on-primary font-body-md font-semibold px-4 py-2 rounded-lg hover:bg-primary-container transition-colors active:scale-95 duration-200 shadow-sm">
+                    Get Started
+                </button>
+</div>
+</div>
+</nav>
+<main class="w-full flex flex-col items-center">
+<!-- Hero Section -->
+<header class="w-full max-w-container-max mx-auto px-margin-desktop py-24 flex flex-col items-center text-center relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<div class="relative z-10 max-w-3xl">
+<span class="font-label-md text-label-md text-primary tracking-widest uppercase mb-4 block">Developer Journey</span>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6">Trilha do Desenvolvedor Node.js</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    A structured, professional path to mastering backend engineering. From foundational JavaScript mechanics to deploying scalable, high-performance architectures.
+                </p>
+</div>
+</header>
+<!-- Roadmap Content -->
+<section class="w-full max-w-[800px] mx-auto px-margin-mobile md:px-0 pb-24">
+<div class="relative timeline-line pl-[64px]">
+<!-- Step 1 -->
+<div class="relative mb-16 z-10 group">
+<div class="absolute -left-[64px] top-[6px] w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-md text-label-md shadow-[0_0_15px_rgba(208,188,255,0.2)] group-hover:scale-110 transition-transform">
+                        01
+                    </div>
+<div class="glass-panel rounded-xl p-8 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">javascript</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">JavaScript Basics (ES6+)</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Master the core language features that power modern Node.js applications. Understand asynchronous execution and modern syntax patterns.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Promises &amp; async/await</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Arrow Functions</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Destructuring</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Event Loop Basics</span>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative mb-16 z-10 group">
+<div class="absolute -left-[64px] top-[6px] w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-md text-label-md shadow-[0_0_15px_rgba(208,188,255,0.2)] group-hover:scale-110 transition-transform">
+                        02
+                    </div>
+<div class="glass-panel rounded-xl p-8 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">developer_board</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Core Modules</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Interact with the operating system, handle file streams, and build raw HTTP servers using built-in standard libraries without external dependencies.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">fs (File System)</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">http</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">path</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">events</span>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative mb-16 z-10 group">
+<div class="absolute -left-[64px] top-[6px] w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-md text-label-md shadow-[0_0_15px_rgba(208,188,255,0.2)] group-hover:scale-110 transition-transform">
+                        03
+                    </div>
+<div class="glass-panel rounded-xl p-8 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">NPM and Package Management</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Navigate the Node Package Manager ecosystem. Learn to manage dependencies, execute scripts, and structure your project configurations.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">package.json</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">npm scripts</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">devDependencies</span>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative mb-16 z-10 group">
+<div class="absolute -left-[64px] top-[6px] w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-md text-label-md shadow-[0_0_15px_rgba(208,188,255,0.2)] group-hover:scale-110 transition-transform">
+                        04
+                    </div>
+<div class="glass-panel rounded-xl p-8 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Frameworks: Express &amp; Fastify</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Construct robust RESTful APIs efficiently. Understand routing, middleware architecture, request handling, and performance optimization techniques.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">Express.js</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">Fastify</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">Middleware</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-primary px-3 py-1 rounded border border-outline-variant/30">Routing</span>
+</div>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative z-10 group">
+<div class="absolute -left-[64px] top-[6px] w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-md text-label-md shadow-[0_0_15px_rgba(208,188,255,0.2)] group-hover:scale-110 transition-transform">
+                        05
+                    </div>
+<div class="glass-panel rounded-xl p-8 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">database</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Database Integration</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Persist application data securely. Connect Node.js applications to databases, manage schemas, and execute complex queries using modern ORMs or native drivers.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">PostgreSQL</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">MongoDB</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Prisma ORM</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded border border-outline-variant/30">Mongoose</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="w-full bg-surface-container-low/30 border-t border-outline-variant/20 py-20 px-margin-mobile md:px-margin-desktop text-center">
+<div class="max-w-2xl mx-auto">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Ready to build your first architecture?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    The path is laid out. Setup your environment and write your first server script today.
+                </p>
+<button class="bg-primary text-on-primary font-body-md text-body-md font-bold px-8 py-4 rounded-lg hover:bg-primary-container transition-colors shadow-[0_0_25px_rgba(208,188,255,0.3)] flex items-center gap-2 mx-auto active:scale-95 duration-200">
+                    Get Started Now
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-xl max-w-[1440px] mx-auto gap-md">
+<!-- Brand & Info -->
+<div class="flex flex-col items-center md:items-start gap-1">
+<div class="font-label-md text-label-md text-primary font-bold">NodeArch</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">© 2024 NodeArch Infrastructure. All rights reserved.</div>
+</div>
+<!-- Links -->
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Changelog</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Status</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+</body></html>
